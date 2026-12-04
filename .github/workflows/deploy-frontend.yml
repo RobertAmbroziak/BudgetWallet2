@@ -1,0 +1,68 @@
+name: Deploy frontend to Azure Static Web Apps
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - src/web/**
+      - .github/workflows/deploy-frontend.yml
+  workflow_dispatch:
+    inputs:
+      confirm_production_deploy:
+        description: Type deploy to publish the selected main revision
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_production_deploy == 'deploy')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check required settings
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+        shell: bash
+        run: |
+          [ -n "$VITE_API_BASE_URL" ] || { echo "Missing repository variable VITE_API_BASE_URL" >&2; exit 1; }
+          [ -n "$SWA_TOKEN" ] || { echo "Missing repository secret AZURE_STATIC_WEB_APPS_API_TOKEN" >&2; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/web/package-lock.json
+
+      - name: Install
+        working-directory: src/web
+        run: npm ci
+
+      - name: Build
+        working-directory: src/web
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+        run: npm run build
+
+      - name: Deploy static files
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          production_branch: main
+          app_location: src/web/dist
+          api_location: ''
+          output_location: ''
+          skip_app_build: true

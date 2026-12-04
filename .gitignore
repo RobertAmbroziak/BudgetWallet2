@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Node / frontend build
+node_modules/
+src/web/dist/
+
+# Secrets and local environment (never commit)
+.env
+.env.*
+!.env.example
+src/web/.env.local
+src/web/.env.*.local
+appsettings.Local.json
+
+# Logs
+*.log
+
+# Development mail pickup and other generated local output
+artifacts/

@@ -1,0 +1,29 @@
+# Builds the BudgetWallet2 API. Two targets from one build:
+#   migrate - applies EF migrations (PostgreSQL) and exits
+#   api     - the web API
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY BudgetWallet2.slnx ./
+COPY src/Api/BudgetWallet2.Api.csproj src/Api/
+COPY src/Data/BudgetWallet2.Data.csproj src/Data/
+COPY src/Migrations.SqlServer/BudgetWallet2.Migrations.SqlServer.csproj src/Migrations.SqlServer/
+COPY src/Migrations.PostgreSql/BudgetWallet2.Migrations.PostgreSql.csproj src/Migrations.PostgreSql/
+RUN dotnet restore src/Api/BudgetWallet2.Api.csproj
+COPY src/Api src/Api
+COPY src/Data src/Data
+COPY src/Migrations.SqlServer src/Migrations.SqlServer
+COPY src/Migrations.PostgreSql src/Migrations.PostgreSql
+RUN dotnet publish src/Api/BudgetWallet2.Api.csproj -c Release -o /out --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+RUN mkdir -p /app/keys && chown -R app:app /app
+COPY --from=build /out ./
+USER app
+
+FROM runtime AS migrate
+ENTRYPOINT ["dotnet", "BudgetWallet2.Api.dll", "--migrate"]
+
+FROM runtime AS api
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "BudgetWallet2.Api.dll"]

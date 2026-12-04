@@ -1,0 +1,15 @@
+.git
+**/.git
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/artifacts
+**/.vs
+**/.env*
+**/appsettings.Local.json
+**/*.log
+**/*.pfx
+**/*.pem
+**/*.key
+src/web
