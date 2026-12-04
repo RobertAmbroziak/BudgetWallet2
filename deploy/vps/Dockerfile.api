@@ -17,7 +17,11 @@ RUN dotnet publish src/Api/BudgetWallet2.Api.csproj -c Release -o /out --no-rest
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
-RUN mkdir -p /app/keys && chown -R app:app /app
+# The PostgreSQL driver probes for Kerberos (GSSAPI) at startup; installing the library silences its error log.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgssapi-krb5-2 \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /app/keys && chown -R app:app /app
 COPY --from=build /out ./
 USER app
 

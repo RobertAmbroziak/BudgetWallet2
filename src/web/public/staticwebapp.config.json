@@ -1,7 +1,7 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/icons/*", "/*.{js,css,png,svg,ico,webmanifest,json,txt}"]
+    "exclude": ["/assets/*", "/icons/*", "/*.{js,css,png,svg,ico,webmanifest,json,txt,html}"]
   },
   "routes": [
     {

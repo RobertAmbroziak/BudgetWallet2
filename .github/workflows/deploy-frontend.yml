@@ -34,10 +34,14 @@ jobs:
       - name: Check required settings
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_OPERATOR_NAME: ${{ vars.VITE_OPERATOR_NAME }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
           SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
         shell: bash
         run: |
-          [ -n "$VITE_API_BASE_URL" ] || { echo "Missing repository variable VITE_API_BASE_URL" >&2; exit 1; }
+          for name in VITE_API_BASE_URL VITE_OPERATOR_NAME VITE_CONTACT_EMAIL; do
+            [ -n "${!name}" ] || { echo "Missing repository variable $name" >&2; exit 1; }
+          done
           [ -n "$SWA_TOKEN" ] || { echo "Missing repository secret AZURE_STATIC_WEB_APPS_API_TOKEN" >&2; exit 1; }
 
       - uses: actions/setup-node@v4
@@ -54,6 +58,8 @@ jobs:
         working-directory: src/web
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_OPERATOR_NAME: ${{ vars.VITE_OPERATOR_NAME }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
         run: npm run build
 
       - name: Deploy static files

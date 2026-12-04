@@ -9,7 +9,7 @@ import { Card } from "../components/ui/Card";
 import { Field } from "../components/ui/Field";
 import { errorMessage } from "../lib/errors";
 import { PasswordField } from "./LoginPage";
-import { tr } from "../i18n";
+import { getLang, tr } from "../i18n";
 
 const USERNAME_PATTERN = /^[A-Za-z0-9._-]{3,32}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -116,6 +116,13 @@ export function RegisterPage() {
           <Button type="submit" block loading={busy} onClick={() => setTouched(true)}>
             {tr("Załóż konto", "Create account")}
           </Button>
+
+          <p className="muted legal-note">
+            {tr("Zakładając konto akceptujesz ", "By creating an account you accept the ")}
+            <a href={`/terms.html?lang=${getLang()}`}>{tr("Regulamin", "Terms of use")}</a>
+            {tr(" i ", " and the ")}
+            <a href={`/privacy.html?lang=${getLang()}`}>{tr("Politykę prywatności", "Privacy policy")}</a>.
+          </p>
         </form>
       </Card>
 

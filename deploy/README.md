@@ -106,6 +106,8 @@ albo wygenerować nowe.
 | Nazwa | Wartość |
 |---|---|
 | `VITE_API_BASE_URL` | `https://budgetwallet-api.ambrodev.pl` |
+| `VITE_OPERATOR_NAME` | administrator danych na stronach prawnych (ta sama wartość co w zmiennych repo AfterTab) |
+| `VITE_CONTACT_EMAIL` | adres kontaktowy, np. `kontakt@ambrodev.pl` (jak w AfterTab) |
 | `VPS_SSH_HOST`, `VPS_SSH_PORT`, `VPS_SSH_USER` | jak w AfterTab |
 | `VPS_APP_PATH` | ścieżka klonu z kroku 3, np. `/root/budgetwallet2` |
 
@@ -113,14 +115,27 @@ Potem Actions → *Deploy frontend…* → Run workflow → wpisz `deploy` (pier
 
 ## Krok 6. Google i Facebook
 
-Adresy zwrotne (dodaj w konsolach dostawców):
+Strony prawne (wymagane przez Google i Meta do publikacji aplikacji):
 
-- Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs:
-  `https://budgetwallet-api.ambrodev.pl/signin-google`
-- Meta for Developers → Facebook Login → Valid OAuth Redirect URIs:
-  `https://budgetwallet-api.ambrodev.pl/signin-facebook`
+- polityka prywatności: `https://budgetwallet.ambrodev.pl/privacy.html`
+- regulamin: `https://budgetwallet.ambrodev.pl/terms.html`
+- usuwanie danych: `https://budgetwallet.ambrodev.pl/data-deletion.html`
 
-Identyfikatory i sekrety wpisz do `.env` na Mikrusie i zrestartuj: `docker compose up -d`.
+**Google Cloud Console**
+
+1. Credentials → klient OAuth → Authorized redirect URIs: `https://budgetwallet-api.ambrodev.pl/signin-google`.
+2. Google Auth Platform → **Branding**: strona główna `https://budgetwallet.ambrodev.pl`, polityka prywatności i regulamin
+   (adresy wyżej), autoryzowana domena `ambrodev.pl`, e-mail pomocy i kontaktowy dewelopera.
+3. **Odbiorcy (Audience)** → Opublikuj aplikację.
+
+**Meta for Developers (Facebook)**
+
+1. Facebook Login → Settings → Valid OAuth Redirect URIs: `https://budgetwallet-api.ambrodev.pl/signin-facebook`.
+2. App settings → Basic: App domains `ambrodev.pl`, Privacy Policy URL i Terms of Service URL (adresy wyżej),
+   **User data deletion** → *Data deletion instructions URL*: `https://budgetwallet.ambrodev.pl/data-deletion.html`.
+3. Przełącz aplikację w tryb **Live**.
+
+Identyfikatory i sekrety wpisz do `.env` na Mikrusie (`GOOGLE_*`, `FACEBOOK_*`) i zrestartuj: `docker compose up -d`.
 
 ## Kolejne wdrożenia
 
@@ -130,6 +145,13 @@ same przed startem API.
 
 ## Kopie zapasowe
 
+Codzienna kopia bazy o 3:30 z 14-dniową rotacją (polityka prywatności opisuje właśnie ten okres). Raz na Mikrusie:
+
 ```sh
-docker compose exec -T postgres pg_dump -U budgetwallet_owner budgetwallet | gzip > ~/backup-bw2-$(date +%F).sql.gz
+cd /opt/budgetwallet2/deploy/vps
+chmod +x backup.sh && ./backup.sh && ls -l /opt/budgetwallet2-backups
+(crontab -l 2>/dev/null; echo "30 3 * * * /opt/budgetwallet2/deploy/vps/backup.sh") | crontab -
 ```
+
+Kopie leżą na tym samym serwerze. Od czasu do czasu pobierz najnowszą na własny dysk
+(`scp -P 10173 root@larry173.mikrus.xyz:/opt/budgetwallet2-backups/bw2-RRRR-MM-DD.sql.gz .`).

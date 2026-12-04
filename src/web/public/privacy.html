@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Polityka prywatności aplikacji BudgetWallet. Administrator: {{PUBLIC_OPERATOR_NAME}}.">
+  <meta name="color-scheme" content="dark">
+  <title>Polityka prywatności — BudgetWallet</title>
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/legal.css">
+  <script src="/legal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content" data-pl="Przejdź do treści" data-en="Skip to content">Przejdź do treści</a>
+  <header><a class="brand" href="/"><img src="/icons/icon-192.png" width="40" height="40" alt="">BudgetWallet</a><nav aria-label="Informacje o BudgetWallet"><a href="/" data-pl="Aplikacja" data-en="App">Aplikacja</a><a href="/privacy.html" data-pl="Prywatność" data-en="Privacy">Prywatność</a><a href="/data-deletion.html" data-pl="Usuwanie danych" data-en="Data deletion">Usuwanie danych</a><a href="/terms.html" data-pl="Regulamin" data-en="Terms of use">Regulamin</a></nav><nav class="language-switch" aria-label="Language / Język"><a href="?lang=pl#content-pl" data-select-language="pl" lang="pl">PL</a><a href="?lang=en#content-en" data-select-language="en" lang="en">EN</a></nav></header>
+  <main id="content">
+<article lang="pl" data-language="pl" id="content-pl">
+<h1>Polityka prywatności</h1>
+<p class="updated">Wersja z 5 grudnia 2026 r.</p>
+
+<h2>1. Administrator i kontakt</h2>
+<p>Administratorem danych osobowych użytkowników BudgetWallet jest <strong>{{PUBLIC_OPERATOR_NAME}}</strong>.
+W sprawach prywatności, dostępu do konta i usunięcia danych napisz na <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>.</p>
+<p>BudgetWallet to aplikacja do prowadzenia domowego budżetu: kont, kategorii, budżetów, wydatków i przelewów.</p>
+
+<h2>2. Jakie dane przetwarzamy</h2>
+<ul>
+  <li><strong>Konto:</strong> identyfikator użytkownika, nazwa użytkownika, nazwa wyświetlana, adres e-mail,
+  informacja o jego potwierdzeniu, zabezpieczony skrót hasła (hasła nie przechowujemy w postaci jawnej),
+  data utworzenia konta oraz liczniki nieudanych logowań i blokady konta.</li>
+  <li><strong>Logowanie przez Google lub Facebook (opcjonalne):</strong> identyfikator konta u dostawcy,
+  udostępnione imię lub nazwa, adres e-mail i adres zdjęcia profilowego, jeśli dostawca je przekaże.
+  Nie otrzymujemy hasła do Google ani Facebooka ani dostępu do znajomych, postów czy skrzynki pocztowej.</li>
+  <li><strong>Dane finansowe wprowadzone przez Ciebie:</strong> konta (np. nazwy, opisy, minimalne saldo),
+  kategorie, budżety z limitami i progami, wydatki z podziałami na kategorie, wpłaty i przelewy między kontami,
+  kwoty, daty, nazwy i opisy. Aplikacja nie łączy się z bankiem: znamy tylko to, co sam wpiszesz.</li>
+  <li><strong>Asystent AI (MCP, opcjonalnie):</strong> lista połączonych przez Ciebie aplikacji (np. ChatGPT, Claude)
+  i nadanych im uprawnień, skróty (SHA-256) tokenów ręcznych i tokenów dostępu, Twoje osobiste instrukcje dla asystenta
+  oraz zapisy operacji służące do tego, by ponowienie tego samego polecenia nie dodało wydatku dwa razy.</li>
+  <li><strong>Bezpieczeństwo i działanie usługi:</strong> sesje (tokeny odświeżania przechowujemy wyłącznie jako skróty SHA-256),
+  jednorazowe linki potwierdzenia adresu i resetu hasła, adres IP i dane przeglądarki przekazywane przy połączeniu
+  (m.in. do limitowania liczby prób logowania) oraz ewentualne logi techniczne serwera.</li>
+  <li><strong>Korespondencja:</strong> wiadomości wysyłane przez aplikację (potwierdzenie adresu, reset hasła,
+  powiadomienie o próbie rejestracji na istniejący adres) i Twoja korespondencja z administratorem.</li>
+</ul>
+<p>Nie wpisuj do nazw i opisów haseł, numerów kart, danych logowania do banku ani innych informacji, które nie są potrzebne do prowadzenia budżetu.</p>
+
+<h2>3. Cele i podstawy przetwarzania</h2>
+<p>Dane konta i dane finansowe przetwarzamy, aby świadczyć usługę na Twoje żądanie (art. 6 ust. 1 lit. b RODO).
+Dane służące bezpieczeństwu, zapobieganiu nadużyciom, obsłudze zgłoszeń i ochronie roszczeń przetwarzamy na podstawie
+prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO). Jeżeli powstanie konkretny obowiązek prawny
+przechowywania danych, podstawą jest art. 6 ust. 1 lit. c RODO.</p>
+<p>Podanie danych jest dobrowolne, ale bez adresu e-mail i hasła (albo konta Google lub Facebook) nie można założyć konta.</p>
+
+<h2>4. Kto może zobaczyć dane i gdzie są przechowywane</h2>
+<p>Twoje dane budżetowe widzisz tylko Ty. Nie sprzedajemy danych i nie udostępniamy ich w celach marketingowych.
+Upoważniony administrator może mieć dostęp do danych w zakresie potrzebnym do utrzymania i zabezpieczenia aplikacji.</p>
+<p>Korzystamy z następujących dostawców:</p>
+<ul>
+  <li><strong>Microsoft Azure (Static Web Apps)</strong> – hosting plików aplikacji w przeglądarce (bez danych konta i budżetu);</li>
+  <li><strong>Mikrus (mikr.us)</strong> – serwer VPS w Unii Europejskiej, na którym działa API i baza danych PostgreSQL, oraz serwer poczty wysyłający wiadomości aplikacji;</li>
+  <li><strong>Cloudflare</strong> – pośredniczy w połączeniu z API (szyfrowane połączenie, ochrona przed atakami);</li>
+  <li><strong>Google i Meta (Facebook)</strong> – tylko jeśli wybierzesz logowanie ich kontem, na zasadach ich usług.</li>
+</ul>
+<p>Usługi Microsoft, Cloudflare, Google i Meta mogą obejmować przetwarzanie poza Europejskim Obszarem Gospodarczym.
+Informacje o stosowanych zabezpieczeniach i mechanizmach transferu są dostępne w dokumentach
+<a href="https://privacy.microsoft.com/pl-pl/privacystatement">Microsoft</a>,
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>,
+<a href="https://policies.google.com/privacy?hl=pl">Google</a> i
+<a href="https://www.facebook.com/privacy/policy/">Meta</a>.</p>
+
+<h2>5. Asystent AI</h2>
+<p>Integracja z asystentami AI jest opcjonalna. Dane budżetu trafiają do zewnętrznego asystenta (np. ChatGPT, Claude)
+tylko wtedy, gdy sam go połączysz i zatwierdzisz dostęp. Od tego momentu asystent przetwarza je na zasadach swojego dostawcy
+(OpenAI, Anthropic lub innego), także zdjęcia paragonów, które mu wyślesz. Połączenie możesz w każdej chwili odłączyć,
+a tokeny unieważnić w menu konta → <strong>Integracje AI</strong>.</p>
+
+<h2>6. Cookies i pamięć przeglądarki</h2>
+<ul>
+  <li><strong>Sesja:</strong> ciasteczko <code>bw_rt</code> (HttpOnly, Secure, SameSite=Strict) z tokenem odświeżania sesji, ważne do 30 dni.
+  Krótki token dostępu jest trzymany tylko w pamięci karty przeglądarki.</li>
+  <li><strong>Logowanie Google/Facebook:</strong> krótkotrwałe ciasteczko <code>bw.external</code> (do 10 minut) na czas powrotu od dostawcy.</li>
+  <li><strong>localStorage:</strong> wybrany język (PL/EN) i to, które sekcje aplikacji są zwinięte lub rozwinięte.</li>
+  <li><strong>Pamięć aplikacji PWA:</strong> pliki aplikacji (bez danych konta i budżetu), aby działała szybciej i dała się zainstalować.</li>
+</ul>
+<p>Nie używamy reklam ani narzędzi analitycznych śledzących użytkownika. <strong>Wyczyszczenie danych przeglądarki nie usuwa konta ani danych na serwerze.</strong></p>
+
+<h2>7. Jak długo przechowujemy dane</h2>
+<p>Konto i dane budżetu przechowujemy do czasu usunięcia konta. Usunięte przez Ciebie wydatki mogą być oznaczone jako usunięte
+i pozostać w bazie do usunięcia konta. Kopie zapasowe bazy wykonujemy codziennie i przechowujemy przez 14 dni, więc dane usunięte z bazy znikają
+także z kopii najpóźniej po 14 dniach. Wygasłe tokeny i linki nie działają, choć ich rekord techniczny może zostać do czasu sprzątania bazy.</p>
+<p>Jak usunąć konto i dane: zobacz stronę <a href="/data-deletion.html?lang=pl">usuwania danych</a>.</p>
+
+<h2>8. Twoje prawa</h2>
+<p>Na zasadach RODO możesz żądać dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia
+oraz wnieść sprzeciw wobec przetwarzania opartego na uzasadnionym interesie. Napisz na <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>.
+Możesz też złożyć skargę do <a href="https://uodo.gov.pl/">Prezesa Urzędu Ochrony Danych Osobowych</a>.</p>
+<p>BudgetWallet nie podejmuje decyzji wywołujących skutki prawne wyłącznie w sposób zautomatyzowany. Wyliczenia budżetu to pomoc rachunkowa oparta na Twoich wpisach.</p>
+
+<h2>9. Zmiany i bezpieczeństwo konta</h2>
+<p>Aktualna wersja polityki jest zawsze pod tym adresem. Chroń hasło, urządzenie i linki z wiadomości e-mail; nie przekazuj
+hasła ani tokenów innym osobom. Podejrzenie nieuprawnionego dostępu zgłoś na <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>.</p>
+</article>
+<article lang="en" data-language="en" id="content-en">
+<h1>Privacy policy</h1>
+<p class="updated">Version: 5 December 2026</p>
+
+<h2>1. Controller and contact</h2>
+<p>The controller of BudgetWallet users’ personal data is <strong>{{PUBLIC_OPERATOR_NAME}}</strong>.
+For privacy, account access and data deletion enquiries, email <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>.</p>
+<p>BudgetWallet is a home budget app: accounts, categories, budgets, expenses and transfers.</p>
+
+<h2>2. Data we process</h2>
+<ul>
+  <li><strong>Account:</strong> user identifier, username, display name, email address, its verification status,
+  a secured password hash (we never store your password in plain text), account creation date, and failed sign-in and lockout counters.</li>
+  <li><strong>Google or Facebook sign-in (optional):</strong> your provider account identifier, shared name, email address and
+  profile picture address, if the provider supplies them. We do not receive your Google or Facebook password or access to your friends, posts or inbox.</li>
+  <li><strong>Financial data you enter:</strong> accounts (e.g. names, descriptions, minimum balance), categories, budgets with limits
+  and thresholds, expenses with category splits, deposits and transfers between accounts, amounts, dates, names and descriptions.
+  The app does not connect to your bank: we only know what you type in.</li>
+  <li><strong>AI assistant (MCP, optional):</strong> the apps you connected (e.g. ChatGPT, Claude) and the permissions you granted,
+  SHA-256 hashes of manual and access tokens, your personal instructions for the assistant, and operation records that stop a repeated
+  command from adding the same expense twice.</li>
+  <li><strong>Security and operation:</strong> sessions (refresh tokens are stored only as SHA-256 hashes), one-time email confirmation
+  and password reset links, your IP address and browser information sent when you connect (among other things to limit sign-in attempts),
+  and any technical server logs.</li>
+  <li><strong>Correspondence:</strong> emails the app sends (address confirmation, password reset, notice about a registration attempt
+  for an existing address) and your correspondence with the controller.</li>
+</ul>
+<p>Do not put passwords, card numbers, bank credentials or other information you do not need for budgeting into names or descriptions.</p>
+
+<h2>3. Purposes and legal bases</h2>
+<p>We process account and financial data to provide the service at your request (Article 6(1)(b) GDPR). We process data for security,
+abuse prevention, handling enquiries and protecting legal claims based on the controller’s legitimate interests (Article 6(1)(f) GDPR).
+Where a specific legal obligation to retain data arises, the basis is Article 6(1)(c) GDPR.</p>
+<p>Providing data is voluntary, but you cannot create an account without an email address and password (or a Google or Facebook account).</p>
+
+<h2>4. Who can see the data and where it is stored</h2>
+<p>Only you can see your budget data. We do not sell data or share it for marketing. An authorised administrator may access data
+to the extent needed to operate and secure the app.</p>
+<p>We use these providers:</p>
+<ul>
+  <li><strong>Microsoft Azure (Static Web Apps)</strong> – hosts the app files loaded in your browser (no account or budget data);</li>
+  <li><strong>Mikrus (mikr.us)</strong> – a VPS in the European Union running the API and the PostgreSQL database, and the mail server sending the app’s emails;</li>
+  <li><strong>Cloudflare</strong> – relays connections to the API (encryption, protection against attacks);</li>
+  <li><strong>Google and Meta (Facebook)</strong> – only if you choose to sign in with them, under their own terms.</li>
+</ul>
+<p>Microsoft, Cloudflare, Google and Meta services may involve processing outside the European Economic Area. Information about their
+safeguards and transfer mechanisms is available from
+<a href="https://privacy.microsoft.com/en-gb/privacystatement">Microsoft</a>,
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>,
+<a href="https://policies.google.com/privacy?hl=en">Google</a> and
+<a href="https://www.facebook.com/privacy/policy/">Meta</a>.</p>
+
+<h2>5. AI assistant</h2>
+<p>The AI assistant integration is optional. Budget data reaches an external assistant (e.g. ChatGPT, Claude) only if you connect it
+and approve access yourself. From then on the assistant processes it under its provider’s terms (OpenAI, Anthropic or another),
+including receipt photos you send it. You can disconnect it and revoke tokens at any time in the account menu → <strong>AI integrations</strong>.</p>
+
+<h2>6. Cookies and browser storage</h2>
+<ul>
+  <li><strong>Session:</strong> the <code>bw_rt</code> cookie (HttpOnly, Secure, SameSite=Strict) holding the session refresh token, valid for up to 30 days.
+  The short-lived access token is kept only in the browser tab’s memory.</li>
+  <li><strong>Google/Facebook sign-in:</strong> a short-lived <code>bw.external</code> cookie (up to 10 minutes) while returning from the provider.</li>
+  <li><strong>localStorage:</strong> your language (PL/EN) and which app sections are collapsed or expanded.</li>
+  <li><strong>PWA app storage:</strong> application files (no account or budget data), so the app loads faster and can be installed.</li>
+</ul>
+<p>We use no advertising or user-tracking analytics. <strong>Clearing browser data does not delete your account or data on the server.</strong></p>
+
+<h2>7. Retention</h2>
+<p>We keep your account and budget data until the account is deleted. Expenses you delete may be marked as deleted and remain in the
+database until the account is deleted. Database backups are made daily and kept for 14 days, so data removed from the database also disappears
+from backups within 14 days. Expired tokens and links no longer work, although their technical record may remain until database clean-up.</p>
+<p>How to delete your account and data: see <a href="/data-deletion.html?lang=en">data deletion</a>.</p>
+
+<h2>8. Your rights</h2>
+<p>Subject to GDPR rules, you may request access, rectification, erasure, restriction and portability, and object to processing based on
+legitimate interests. Email <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>. You may also complain to the
+<a href="https://uodo.gov.pl/">President of the Polish Personal Data Protection Office</a>.</p>
+<p>BudgetWallet does not make decisions with legal effects based solely on automated processing. Budget calculations are an arithmetic aid based on your entries.</p>
+
+<h2>9. Changes and account security</h2>
+<p>The current version of this policy is always at this address. Protect your password, device and links from emails; do not share
+passwords or tokens with anyone. Report suspected unauthorised access to <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a>.</p>
+</article>
+  </main>
+  <footer><p>BudgetWallet · {{PUBLIC_OPERATOR_NAME}} · <a href="mailto:{{PUBLIC_CONTACT_EMAIL}}">{{PUBLIC_CONTACT_EMAIL}}</a></p><nav aria-label="Informacje o BudgetWallet"><a href="/" data-pl="Aplikacja" data-en="App">Aplikacja</a><a href="/privacy.html" data-pl="Prywatność" data-en="Privacy">Prywatność</a><a href="/data-deletion.html" data-pl="Usuwanie danych" data-en="Data deletion">Usuwanie danych</a><a href="/terms.html" data-pl="Regulamin" data-en="Terms of use">Regulamin</a></nav></footer>
+</body>
+</html>
