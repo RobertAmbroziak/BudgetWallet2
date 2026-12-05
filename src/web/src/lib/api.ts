@@ -118,5 +118,7 @@ export async function request<T>(path: string, options: RequestOptions = {}, ret
   }
 
   if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  // An endpoint answering "nothing" (e.g. no current budget yet) sends 200 with an empty body.
+  const text = await res.text();
+  return (text ? JSON.parse(text) : null) as T;
 }
