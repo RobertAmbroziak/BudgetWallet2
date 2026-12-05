@@ -211,6 +211,27 @@ app.UseRequestLocalization(new RequestLocalizationOptions
 });
 
 app.UseCors("web");
+
+// Unhandled errors: answer 500 with a JSON message while keeping the CORS headers set above. Without this the
+// browser cannot read the response and the app shows a misleading "no connection to the server".
+app.Use(async (ctx, next) =>
+{
+    try
+    {
+        await next();
+    }
+    catch (Exception ex) when (!ctx.Response.HasStarted && !ctx.RequestAborted.IsCancellationRequested)
+    {
+        ctx.RequestServices.GetRequiredService<ILogger<Program>>()
+            .LogError(ex, "Unhandled error on {Method} {Path}", ctx.Request.Method, ctx.Request.Path);
+        ctx.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await ctx.Response.WriteAsJsonAsync(new
+        {
+            code = "server_error",
+            message = L.T("Wystąpił błąd serwera. Spróbuj ponownie za chwilę.", "A server error occurred. Please try again in a moment."),
+        });
+    }
+});
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

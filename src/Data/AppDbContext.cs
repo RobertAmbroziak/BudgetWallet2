@@ -43,6 +43,16 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
     {
         base.OnModelCreating(builder);
 
+        // Budget dates and transfer dates are calendar dates with no time zone (datetime2 on SQL Server).
+        // On PostgreSQL they must be "timestamp without time zone": a "with time zone" column accepts only UTC
+        // values, and these come from date inputs and DateTime.Now. The *Utc audit fields stay "with time zone".
+        if (Database.IsNpgsql())
+        {
+            builder.Entity<Budget>().Property(x => x.ValidFrom).HasColumnType("timestamp without time zone");
+            builder.Entity<Budget>().Property(x => x.ValidTo).HasColumnType("timestamp without time zone");
+            builder.Entity<Transfer>().Property(x => x.TransferDate).HasColumnType("timestamp without time zone");
+        }
+
         builder.Entity<ApplicationUser>(e =>
         {
             e.Property(x => x.DisplayName).HasMaxLength(100).IsRequired();
